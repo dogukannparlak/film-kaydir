@@ -13,6 +13,7 @@
   h1{font-size:28px;margin:0 0 4px} h2{font-size:18px;margin:28px 0 6px}
   p,li{color:#dcdce6} small,.muted{color:var(--muted)} a{color:var(--accent)}
 </style>
+<script src="https://site-istatistik.dogukannparlak.workers.dev/t.js" data-site="kaydir" defer></script>
 </head>
 <body>
 <main>
@@ -28,7 +29,7 @@
     <li><b>Data on your device:</b> without an account your lists, seen titles, filters and keys live only in that tab (sessionStorage), are never sent to a server and are deleted when you close the tab. When signed in they are also kept in your browser (localStorage) and removed from the device when you sign out. Device settings such as language and privacy choice stay in your browser. Strictly necessary for the site to work; no cookies are used.</li>
     <li><b>Account (optional):</b> your e-mail address, a hash of your password (Supabase Auth), your lists, seen titles and filters, to sync across devices. Legal basis: performance of the service / contract (GDPR Art. 6(1)(b), KVKK Art. 5/2-c).</li>
     <li><b>Your API keys:</b> by default only in your browser. If you turn it on in Settings they are stored <b>encrypted</b> in your account (the key is derived from your password in your browser; the plain keys never reach the server).</li>
-    <li><b>Statistics (only with your consent):</b> visit count, time on site, page path, referring site name, device type, browser language; a random ID is stored in your browser to count return visits. Umami (cookie-free analytics) is loaded only with this consent too. Legal basis: consent (GDPR Art. 6(1)(a), KVKK Art. 5/1).</li>
+    <li><b>Statistics (only with your consent):</b> visit count, time on site, page path, referring site name, device type, browser language; a random ID is stored in your browser to count return visits. Umami (cookie-free analytics) and Google Analytics 4 are loaded only with this consent too. Legal basis: consent (GDPR Art. 6(1)(a), KVKK Art. 5/1).</li>
     <li><b>Anonymous totals (even without consent):</b> how many times the consent bar was shown and which first choices were made (accept / partial / reject), plus how many pages were loaded without consent; no identity, IP, page name or time-linked record is kept — only single-row aggregate counters. As this contains no personal data, it falls outside GDPR/KVKK scope and is unrelated to the erasure/portability rights that personal data triggers.</li>
     <li><b>Activity log (only with your consent):</b> what you do on the site: titles you swipe, searches, filters, views you open, buttons you click. To improve the site and debug errors. Without an account it is linked only to the random ID; when signed in, to your account. Passwords, e-mail fields and API key contents are never recorded. Legal basis: consent.</li>
     <li><b>Error reports:</b> if something breaks, the error message and location are sent with a temporary ID that is not stored on your device (with your account if signed in), to keep the site working. Legal basis: legitimate interest (GDPR Art. 6(1)(f), KVKK Art. 5/2-f).</li>
@@ -41,6 +42,8 @@
     <li><b>Supabase</b> (database, accounts): data is stored in the EU (Frankfurt).</li>
     <li><b>Cloudflare</b> (hosting, TMDB proxy, aggregate page counts via Web Analytics): US-based, servers worldwide.</li>
     <li><b>Umami Cloud</b> (only with Statistics consent): cookie-free aggregate visit counts.</li>
+    <li><b>Google Analytics 4</b> (only with Statistics consent): visit statistics for the site owner; Google may set cookies and process IP-derived data (IP anonymisation is on). Not loaded when your browser sends Do Not Track / Global Privacy Control.</li>
+    <li><b>Site owner's own counter</b> (Cloudflare Worker, cookie-free): a page view count with coarse device type, language and country; no identifier, no IP address stored, nothing written to your device. Not counted when your browser sends Do Not Track / Global Privacy Control.</li>
     <li><b>TMDB, OMDb, YouTube:</b> for posters, scores and trailers your browser requests these services directly (they see your IP address).</li>
   </ul>
   <p>Some of these services are outside your country; your consent to the optional processing also covers the transfers it requires. Data is never sold, used for advertising, or shared with anyone else.</p>

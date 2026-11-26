@@ -105,6 +105,9 @@ Kullanıcı anahtarları tarayıcının `localStorage`'ında durur; giriş yapı
 - Kendi sayaç (`js/istatistik.js`, tablo `visits`, yalnız İstatistik rızasıyla): ziyaret, ziyaretçi, kalma süresi, cihaz türü,
   dil, nereden gelindiği. Çerez ve IP yok; rızayla `localStorage`'a anonim kimlik yazılır, geri dönen ziyaretçi sayılır.
 - Umami Cloud (`js/istatistik.js` › `UMAMI_ID`; yalnız kaydir.dogukanparlak.com sayılır). Cloudflare Web Analytics de açık.
+- Merkezi sayaç (`site-istatistik` Worker'ından `t.js`, `data-site="kaydir"`, çerezsiz, DNT/GPC'de atlanır): `index.html`, `gizlilik.html`, `privacy.html`.
+  GA4 (`public/ga.js`, `<meta name="ga-id">`) **yalnız İstatistik rızasıyla** yüklenir (`kd_consent.stats`; rıza verilince `js/riza.js` `kdLoadGa()` çağırır).
+- SEO: `index.html`'de açıklama/canonical/Open Graph/JSON-LD (`WebApplication`), tarayıcılar ve ekran okuyucular için görünmez giriş metni (`h1`), `robots.txt`, `sitemap.xml`, `llms.txt`.
 - Etkinlik günlüğü (`js/kayit.js`, tablo `events`, yalnız Etkinlik kaydı rızasıyla): kullanıcının sitede yaptığı her şey (kaydırma, arama, filtre, açılan sayfalar,
   tıklamalar, tarayıcı hataları), girişsiz ziyaretçi de anonim kimlikle. Şifre, e-posta kutusu ve API anahtarı içeriği kaydedilmez; 90 gün saklanır.
 - Yönetim sayfası (`/admin.html`, Ayarlar › Yönetim de açar): yalnız `admins` tablosundaki hesaba açık, siteden bağımsız panel.
@@ -132,7 +135,7 @@ Kullanıcı anahtarları tarayıcının `localStorage`'ında durur; giriş yapı
 
 ## Güvenlik
 
-- Güvenlik başlıkları `public/_headers`: CSP (betik yalnız bu site + jsDelivr), kare içine gömme yasak, nosniff, referrer.
+- Güvenlik başlıkları `public/_headers`: CSP (betik yalnız bu site + jsDelivr, Cloudflare Insights, Umami, merkezi sayaç Worker'ı ve Google Tag Manager), kare içine gömme yasak, nosniff, referrer.
   CSP satır içi betiğe izin vermez: `onerror=` gibi satır içi olay yazma, dinleyici kullan.
 - Supabase kütüphanesi SRI (`integrity`) ile yüklenir; sürüm değişirse özeti yeniden hesapla:
   `curl -s <adres> | openssl dgst -sha384 -binary | openssl base64 -A`.

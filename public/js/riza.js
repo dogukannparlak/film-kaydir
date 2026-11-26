@@ -20,7 +20,7 @@ function setConsent(stats, activity) {
   if (!before) anonBump(!stats && !activity ? 'reject' : stats && activity ? 'accept' : 'pick'); // yalnız ilk seçim sayılır; sonraki aç/kapat toplamı bozmasın
   store.set(CONSENT_KEY, { v:1, stats:!!stats, activity:!!activity, at:new Date().toISOString() });
   if (!stats && !activity) store.del(VISITOR_KEY); // kalıcı kimlik yalnız rızayla durur
-  if (stats && !before?.stats) { startVisit(); loadUmami(); }
+  if (stats && !before?.stats) { startVisit(); loadUmami(); window.kdLoadGa?.(); } // GA4 de yalnız bu rızayla (public/ga.js)
   if (!stats && before?.stats) stopVisit();
   if (activity) logEv('consent', { stats:!!stats, activity:true });
   else LOG.buf = LOG.buf.filter(e => e.kind === 'error');

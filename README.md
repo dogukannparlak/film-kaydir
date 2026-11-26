@@ -83,6 +83,9 @@ Your keys stay in the browser's `localStorage`. If you sign in and turn on the s
 - Own counter (`js/istatistik.js`, table `visits`, only with Statistics consent): visits, visitors, time on site, device type,
   language, referrer. No cookies, no IP addresses; with consent an anonymous ID in `localStorage` counts return visits.
 - Umami Cloud (`UMAMI_ID` in `js/istatistik.js`, counts only on kaydir.dogukanparlak.com). Cloudflare Web Analytics is also on.
+- Central counter (`t.js` from the `site-istatistik` Worker, `data-site="kaydir"`, cookie-free, skipped on DNT/GPC) on `index.html`, `gizlilik.html`, `privacy.html`.
+  GA4 (`public/ga.js`, `<meta name="ga-id">`) loads **only with Statistics consent** (`kd_consent.stats`; `js/riza.js` calls `kdLoadGa()` when consent is given).
+- SEO: description/canonical/Open Graph/JSON-LD (`WebApplication`) in `index.html`, a visually hidden intro (`h1`, text) for crawlers and screen readers, `robots.txt`, `sitemap.xml`, `llms.txt`.
 - Activity log (`js/kayit.js`, table `events`, only with Activity consent): everything users do on the site (swipes, searches, filters, opened views, clicks,
   browser errors), anonymous visitors included under their anonymous ID. Passwords, e-mail fields and API key contents are never logged; kept 90 days.
 - Admin page (`/admin.html`, also Settings › Admin): a standalone dashboard for accounts in the `admins` table.
@@ -98,7 +101,7 @@ Your keys stay in the browser's `localStorage`. If you sign in and turn on the s
 
 ## Security
 
-- Security headers in `public/_headers`: CSP (scripts only from this site, jsDelivr, Cloudflare Insights and Umami),
+- Security headers in `public/_headers`: CSP (scripts only from this site, jsDelivr, Cloudflare Insights, Umami, the central counter Worker and Google Tag Manager),
   no framing, nosniff, referrer policy. No inline scripts or inline event handlers.
 - The Supabase library is loaded with SRI (`integrity`).
 - Database limits (sign-up is open): item data ≤ 16 KB, ≤ 20,000 items per user, ≤ 100,000 seen titles,

@@ -1,0 +1,29 @@
+# Kaydır
+
+> Tinder tarzı film ve dizi keşif uygulaması: kartı sağa kaydır = izlemek istiyorum, sola = geç, yukarı = izledim. Veriler TMDB'den gelir; IMDb / Rotten Tomatoes / Metacritic puanları isteğe bağlı OMDb'den. Arayüz Türkçe ve İngilizce. Ücretsiz, ticari olmayan kişisel proje; yazar Doğukan Parlak.
+
+Kaydır is a Tinder-style movie and TV discovery web app: swipe a card right for "want", left for "pass", up for "watched". Data comes from TMDB; IMDb / Rotten Tomatoes / Metacritic scores come from OMDb (optional). The interface is available in Turkish and English (it follows the browser language). Free, non-commercial personal project by Doğukan Parlak.
+
+The app is a single-page JavaScript application: cards, lists and settings are drawn by the browser, so the page has no crawlable listing of titles. Everything below describes what the app does.
+
+## Pages
+
+- [Kaydır (app)](https://kaydir.dogukanparlak.com/): the swipe deck, Want / Watched / Passed lists, search, filters and settings.
+- [Gizlilik (TR)](https://kaydir.dogukanparlak.com/gizlilik.html) / [Privacy (EN)](https://kaydir.dogukanparlak.com/privacy.html): privacy notice (GDPR / KVKK): what is processed, consent, retention, rights.
+- [Source code and README](https://github.com/dogukannparlak/film-kaydir): features, architecture, Turkish README (`docs/README.tr.md`).
+
+## What it does
+
+- Swipe with mouse, touch or keyboard (arrow keys), with undo; three lists: Want, Watched, Passed.
+- Search across all of TMDB, including people (their known work) and film collections.
+- Filters: movie/TV, decade, genre, region/language, minimum rating and votes, streaming services (14 countries), age limit; sorting by popularity, rating, newest, IMDb or Rotten Tomatoes score.
+- TV tracking: season and episode progress, new-season detection for watched shows.
+- Trailers (YouTube), JSON backup export/import, Letterboxd import (zip or CSV).
+- Optional account (e-mail + password, Supabase) syncs lists across devices; without an account data stays in the browser tab. Statistics and activity logs only with the visitor's consent.
+
+## Notes
+
+- Stack: plain HTML / CSS / JavaScript (no build step), Cloudflare Workers (static assets + TMDB proxy), Supabase (accounts, row-level security), TMDB API.
+- License: PolyForm Noncommercial 1.0.0 (personal and non-commercial use; commercial use needs permission).
+- Author: [Doğukan Parlak](https://dogukanparlak.com) (contact details on the author's site).
+- This product uses the TMDB API but is not endorsed or certified by TMDB.

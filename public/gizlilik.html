@@ -13,6 +13,7 @@
   h1{font-size:28px;margin:0 0 4px} h2{font-size:18px;margin:28px 0 6px}
   p,li{color:#dcdce6} small,.muted{color:var(--muted)} a{color:var(--accent)}
 </style>
+<script src="https://site-istatistik.dogukannparlak.workers.dev/t.js" data-site="kaydir" defer></script>
 </head>
 <body>
 <main>
@@ -28,7 +29,7 @@
     <li><b>Cihazındaki veriler:</b> hesapsız kullanırken listelerin, görülenler, filtreler ve anahtarların yalnız o sekmede (sessionStorage) durur, sunucuya gitmez ve sekmeyi kapatınca silinir. Girişliyken tarayıcında (localStorage) da durur; çıkış yapınca bu cihazdan silinir. Dil, gizlilik tercihi gibi cihaz ayarları tarayıcında kalır. Sitenin çalışması için zorunludur; çerez kullanılmaz.</li>
     <li><b>Hesap (isteğe bağlı):</b> e-posta adresin, şifrenin özeti (Supabase Auth), listelerin, görülenler ve filtreler; cihazlar arasında eşitleme için. Hukuki sebep: hizmetin sunulması / sözleşmenin ifası (KVKK md. 5/2-c, GDPR md. 6/1-b).</li>
     <li><b>API anahtarların:</b> varsayılan olarak yalnız tarayıcında durur. Ayarlar'da açarsan hesabında <b>şifreli</b> saklanır (anahtar hesap şifrenden tarayıcında türetilir, açık hâli sunucuya gitmez).</li>
-    <li><b>İstatistik (yalnız rızanla):</b> ziyaret sayısı, kalma süresi, sayfa yolu, geldiğin sitenin adı, cihaz türü, tarayıcı dili; tekrar gelişini saymak için tarayıcına rastgele bir kimlik yazılır. Umami (çerezsiz analitik) de yalnız bu rızayla yüklenir. Hukuki sebep: açık rıza (KVKK md. 5/1, GDPR md. 6/1-a).</li>
+    <li><b>İstatistik (yalnız rızanla):</b> ziyaret sayısı, kalma süresi, sayfa yolu, geldiğin sitenin adı, cihaz türü, tarayıcı dili; tekrar gelişini saymak için tarayıcına rastgele bir kimlik yazılır. Umami (çerezsiz analitik) ve Google Analytics 4 de yalnız bu rızayla yüklenir. Hukuki sebep: açık rıza (KVKK md. 5/1, GDPR md. 6/1-a).</li>
     <li><b>Anonim toplamlar (rıza olmasa bile):</b> rıza bandının kaç kez görüldüğü ve ilk seçimlerin (kabul / kısmi / reddet) kaç kez verildiği ile rızasız sayfa yüklemelerinin sayısı; kimlik, IP, sayfa adı ya da zamana bağlanabilir bir kayıt içermez, yalnız tek satırlık toplam sayılarda birikir. Kişisel veri içermediği için KVKK/GDPR kapsamına girmez ve kişisel veri gerektiren silme/taşınma haklarıyla ilgili değildir.</li>
     <li><b>Etkinlik kaydı (yalnız rızanla):</b> sitede yaptıkların: kaydırdığın yapımlar, aramalar, filtreler, açtığın bölümler, tıkladığın düğmeler. Siteyi iyileştirmek ve hataları ayıklamak için. Girişsizsen yalnız rastgele kimlikle, girişliysen hesabınla eşleşir. Şifre, e-posta kutusu ve API anahtarı içerikleri hiç kaydedilmez. Hukuki sebep: açık rıza.</li>
     <li><b>Hata raporları:</b> sitede bir hata olursa hata mesajı ve yeri, cihazına yazılmayan geçici bir kimlikle gönderilir (girişliysen hesabınla). Sitenin çalışır kalması için. Hukuki sebep: meşru menfaat (KVKK md. 5/2-f, GDPR md. 6/1-f).</li>
@@ -41,6 +42,8 @@
     <li><b>Supabase</b> (veritabanı, hesap): veriler AB'de (Frankfurt) saklanır.</li>
     <li><b>Cloudflare</b> (barındırma, TMDB ara katmanı, toplu sayfa sayımı Web Analytics): ABD merkezli, dünya çapında sunucular.</li>
     <li><b>Umami Cloud</b> (yalnız İstatistik rızasıyla): çerezsiz, toplu ziyaret sayımı.</li>
+    <li><b>Google Analytics 4</b> (yalnız İstatistik rızasıyla): site sahibi için ziyaret istatistiği; Google çerez yazabilir ve IP'den türetilen veriyi işleyebilir (IP anonimleştirme açık). Tarayıcın Do Not Track / Global Privacy Control gönderiyorsa yüklenmez.</li>
+    <li><b>Site sahibinin kendi sayacı</b> (Cloudflare Worker, çerezsiz): sayfa görüntüleme sayısı, kaba cihaz türü, dil ve ülke; kimlik yok, IP saklanmaz, cihazına hiçbir şey yazılmaz. Tarayıcın Do Not Track / Global Privacy Control gönderiyorsa sayılmaz.</li>
     <li><b>TMDB, OMDb, YouTube:</b> afiş, puan ve fragman için tarayıcın bu hizmetlere doğrudan istek atar (IP adresini görürler).</li>
   </ul>
   <p>Bu hizmetlerin bir kısmı Türkiye dışındadır; isteğe bağlı işlemeler için verdiğin açık rıza, bu işlemlerin gerektirdiği yurt dışı aktarımı da kapsar. Veriler satılmaz, reklam için kullanılmaz, başka kimseyle paylaşılmaz.</p>

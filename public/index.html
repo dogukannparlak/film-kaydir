@@ -9,10 +9,73 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Kaydır">
 <meta name="color-scheme" content="dark">
-<title>Kaydır · Film ve Dizi</title>
+<title>Kaydır · Film ve Dizi Keşfet: Kaydırarak Listele</title>
+<meta name="description" content="Kaydır: film ve dizileri kart kart keşfet. Sağa kaydır istiyorum, sola geç, yukarı izledim. TMDB verisi, IMDb ve Rotten Tomatoes puanları, hesapla eşitleme, Letterboxd aktarımı. Ücretsiz, Türkçe ve İngilizce.">
+<link rel="canonical" href="https://kaydir.dogukanparlak.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaydir.dogukanparlak.com/">
+<meta property="og:site_name" content="Kaydır">
+<meta property="og:title" content="Kaydır · Film ve Dizi Keşfet">
+<meta property="og:description" content="Film ve dizileri kart kart keşfet: sağa kaydır istiyorum, sola geç, yukarı izledim. Ücretsiz, Türkçe ve İngilizce.">
+<meta property="og:image" content="https://kaydir.dogukanparlak.com/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Kaydır logosu">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kaydır · Film ve Dizi Keşfet">
+<meta name="twitter:description" content="Film ve dizileri kart kart keşfet: sağa kaydır istiyorum, sola geç, yukarı izledim.">
+<meta name="twitter:image" content="https://kaydir.dogukanparlak.com/icons/icon-512.png">
+<meta name="twitter:image:alt" content="Kaydır logosu">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="ga-id" content="G-B3KGPM9RPZ">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kaydir.dogukanparlak.com/#app",
+      "name": "Kaydır",
+      "alternateName": "Kaydır · Film ve Dizi",
+      "url": "https://kaydir.dogukanparlak.com/",
+      "description": "Tinder tarzı film ve dizi keşif uygulaması: kartı sağa kaydır istiyorum, sola geç, yukarı izledim. TMDB verisi, isteğe bağlı OMDb puanları, hesapla eşitleme ve Letterboxd aktarımı.",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Web (tüm modern tarayıcılar)",
+      "browserRequirements": "JavaScript gerekir",
+      "inLanguage": ["tr", "en"],
+      "image": "https://kaydir.dogukanparlak.com/icons/icon-512.png",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+      "license": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+      "codeRepository": "https://github.com/dogukannparlak/film-kaydir",
+      "author": { "@id": "https://dogukanparlak.com/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://dogukanparlak.com/#person",
+      "name": "Doğukan Parlak",
+      "url": "https://dogukanparlak.com/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kaydir.dogukanparlak.com/#website",
+      "url": "https://kaydir.dogukanparlak.com/",
+      "name": "Kaydır",
+      "inLanguage": ["tr", "en"],
+      "publisher": { "@id": "https://dogukanparlak.com/#person" }
+    }
+  ]
+}
+</script>
+<script src="https://site-istatistik.dogukannparlak.workers.dev/t.js" data-site="kaydir" defer></script>
+<script src="ga.js" defer></script>
 </head>
 <body>
+<noscript><p class="noscript-msg">Kaydır bir JavaScript uygulamasıdır; kartları görmek için tarayıcınızda JavaScript'i açın. / Kaydır needs JavaScript to show its cards.</p></noscript>
 <script src="js/dil.js"></script>
 <script src="js/dil/en.js"></script>
 <script src="js/dil/en-b.js"></script>
@@ -20,7 +83,18 @@
 <script src="js/dil/en-a.js"></script>
 <script src="html/simgeler.js"></script>
 <div class="ambient" id="ambient" aria-hidden="true"></div>
-<div class="app on-discover">
+<div class="app on-discover" role="main">
+  <div class="sr-only">
+    <h1>Kaydır: film ve dizi keşfet</h1>
+    <p>Film ve dizileri kart kart keşfet: sağa kaydır "izlemek istiyorum", sola kaydır "geç", yukarı kaydır "izledim". Veriler TMDB'den gelir; IMDb, Rotten Tomatoes ve Metacritic puanları isteğe bağlı OMDb'den. Ücretsiz, Türkçe ve İngilizce.</p>
+    <ul>
+      <li>Fare, dokunma ya da ok tuşlarıyla kaydır; geri al.</li>
+      <li>Üç liste: İstiyorum, İzledim, Geçtim; arama, filtre ve sıralama.</li>
+      <li>Dizilerde sezon ve bölüm takibi, yeni sezon bildirimi.</li>
+      <li>İsteğe bağlı hesap ile cihazlar arası eşitleme; Letterboxd aktarımı; JSON yedek.</li>
+    </ul>
+    <p><a href="gizlilik.html">Gizlilik bildirimi</a> · <a href="privacy.html">Privacy notice</a></p>
+  </div>
   <script src="html/ust.js"></script>
 
   <script src="html/kesfet.js"></script>
