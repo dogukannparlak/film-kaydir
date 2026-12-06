@@ -1,0 +1,20 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+# Deploy Cloudflare (wrangler) tarafında; burada yalnız kaynak doğrulanır.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Worker sözdizimi (ES module)
+        run: |
+          for f in src/*.js; do
+            t="$(mktemp --suffix=.mjs)"; cp "$f" "$t"; node --check "$t"
+          done
